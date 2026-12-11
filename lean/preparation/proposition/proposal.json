@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s\\in\\mathbb Q[[x]]$ be the square root of $1-4x$ with $s(0)=1$ (so $s^2=1-4x$), let $F(t)=t^4-5t^3+10t^2+14t-8$ and $C_n=\\binom{2n}{n}$. Let $P=1-8x+13x^2+24x^3-48x^4$ and $B=1-6x+x^2+34x^3-26x^4-4x^5$, and let $A$ be the series with $2x^2(1-x)(1-4x)^2A=P-Bs$, i.e. $A=\\frac{P-B\\sqrt{1-4x}}{2x^2(1-x)(1-4x)^2}$; write $a_n=[x^n]A$. Then such $s,A$ exist and $A$ is unique; for all $n\\ge0$, $a_n=\\frac{F(n)C_n}{2(n+1)(n+2)(2n-1)}-1$; and for all $n\\ge4$: $0=-(n+2)(404489n-1866368)a_n+(3147815n^2-8680082n-14098754)a_{n-1}+2(-2336439n^2+652022n+14514849)a_{n-2}+8(-1044770n^2+10585023n-20370553)a_{n-3}+8(642982n-2004177)(2n-9)a_{n-4}$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen PowerSeries\n\n-- Source (note.tex, eq:series): P(x)=1-8x+13x^2+24x^3-48x^4\nnoncomputable def matharP : PowerSeries ℚ :=\n  1 - 8 * X + 13 * X ^ 2 + 24 * X ^ 3 - 48 * X ^ 4\n\n-- Source (note.tex, eq:series): B(x)=1-6x+x^2+34x^3-26x^4-4x^5\nnoncomputable def matharB : PowerSeries ℚ :=\n  1 - 6 * X + X ^ 2 + 34 * X ^ 3 - 26 * X ^ 4 - 4 * X ^ 5\n\n-- Source: the square root s satisfies s(0)=1, s^2=1-4x\ndef IsSqrtOneSubFourX (s : PowerSeries ℚ) : Prop :=\n  coeff 0 s = 1 ∧ s ^ 2 = 1 - 4 * X\n\n-- Source (eq:series), with the denominator 2x^2(1-x)(1-4x)^2 cleared\n-- (equivalent in the integral domain ℚ[[x]]).\ndef IsSeriesA (s A : PowerSeries ℚ) : Prop :=\n  2 * X ^ 2 * (1 - X) * (1 - 4 * X) ^ 2 * A = matharP - matharB * s\n\n-- Source: F(t)=t^4-5t^3+10t^2+14t-8\ndef matharF (t : ℚ) : ℚ := t ^ 4 - 5 * t ^ 3 + 10 * t ^ 2 + 14 * t - 8\n\n-- Source (eq:closed)\ndef aClosed (n : ℕ) : ℚ :=\n  matharF n * (Nat.centralBinom n : ℚ) / (2 * ((n : ℚ) + 1) * ((n : ℚ) + 2) * (2 * (n : ℚ) - 1)) - 1\n\ndef wishpool_target_prop : Prop :=\n  -- existence and uniqueness of the series A in ℚ[[x]]\n  (∃ s A : PowerSeries ℚ, IsSqrtOneSubFourX s ∧ IsSeriesA s A) ∧\n  (∀ s₁ A₁ s₂ A₂ : PowerSeries ℚ, IsSqrtOneSubFourX s₁ → IsSeriesA s₁ A₁ →\n      IsSqrtOneSubFourX s₂ → IsSeriesA s₂ A₂ → A₁ = A₂) ∧\n  ∀ s A : PowerSeries ℚ, IsSqrtOneSubFourX s → IsSeriesA s A →\n    (∀ n : ℕ, coeff n A = aClosed n) ∧\n    (∀ n : ℕ, 4 ≤ n →\n      let a : ℕ → ℚ := fun k => coeff k A\n      let m : ℚ := n\n      0 = -(m + 2) * (404489 * m - 1866368) * a n\n        + (3147815 * m ^ 2 - 8680082 * m - 14098754) * a (n - 1)\n        + 2 * (-2336439 * m ^ 2 + 652022 * m + 14514849) * a (n - 2)\n        + 8 * (-1044770 * m ^ 2 + 10585023 * m - 20370553) * a (n - 3)\n        + 8 * (642982 * m - 2004177) * (2 * m - 9) * a (n - 4))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a37afe0cd551d247ab61b26fd8d2c2f2eeea4962",
+  "reading": {
+    "en": {
+      "contribution": "The proof expands the algebraic series using the formal binomial series of the minus three-halves power of one minus four times the variable, whose coefficient at each index is the central binomial coefficient at that index multiplied by one more than twice the index, to obtain the central-binomial closed form. Using that the ratio of the central binomial coefficient at the next index to the one at the current index is the fraction whose numerator is twice the quantity one more than twice the current index and whose denominator is one more than the current index, the recurrence then reduces to an explicit polynomial identity of degree 8.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The recurrence was conjectured by R. J. Mathar (OEIS A174193, FORMULA, 14 June 2016); the series comes from Brignall, Ekhad, Smith and Vatter (2009).",
+      "motivation": "The quotient series defined in the statement, whose coefficients the statement evaluates in closed form, is the conjectured generating function for almost-321-avoiding permutations from Brignall–Ekhad–Smith–Vatter, and R. J. Mathar conjectured a holonomic recurrence for its coefficients in OEIS A174193. A closed form reduces that recurrence to a polynomial identity.",
+      "statement": "Let $s\\in\\mathbb Q[[x]]$ be the square root of $1-4x$ with $s(0)=1$ (so $s^2=1-4x$), let $F(t)=t^4-5t^3+10t^2+14t-8$ and $C_n=\\binom{2n}{n}$. Let $P=1-8x+13x^2+24x^3-48x^4$ and $B=1-6x+x^2+34x^3-26x^4-4x^5$, and let $A$ be the series with $2x^2(1-x)(1-4x)^2A=P-Bs$, i.e. $A=\\frac{P-B\\sqrt{1-4x}}{2x^2(1-x)(1-4x)^2}$; write $a_n=[x^n]A$. Then such $s,A$ exist and $A$ is unique; for all $n\\ge0$, $a_n=\\frac{F(n)C_n}{2(n+1)(n+2)(2n-1)}-1$; and for all $n\\ge4$: $0=-(n+2)(404489n-1866368)a_n+(3147815n^2-8680082n-14098754)a_{n-1}+2(-2336439n^2+652022n+14514849)a_{n-2}+8(-1044770n^2+10585023n-20370553)a_{n-3}+8(642982n-2004177)(2n-9)a_{n-4}$.",
+      "title": "Closed form and Mathar's order-four recurrence for A174193"
+    },
+    "zh": {
+      "contribution": "证明利用一减去四倍变量之差的负二分之三次幂的形式二项级数(其在每个指标处的系数等于该指标处的中心二项式系数与“指标的两倍加一”之积)展开代数级数,得到中心二项式闭式。再利用后一个中心二项式系数与前一个之比(分子为前一个指标的两倍加一再乘以二,分母为前一个指标加一),把递推化为一个 8 次的显式多项式恒等式。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。该递推由 R. J. Mathar 猜想(OEIS A174193,FORMULA,2016 年 6 月 14 日);级数来自 Brignall、Ekhad、Smith 与 Vatter(2009)。",
+      "motivation": "命题中以商式定义、其系数被给出闭式的那个级数,是 Brignall–Ekhad–Smith–Vatter 中几乎避免 321 的排列的猜想母函数,R. J. Mathar 在 OEIS A174193 中猜想了其系数的整式(holonomic)递推。闭式把该递推化为一个多项式恒等式。",
+      "statement": "设 $s\\in\\mathbb Q[[x]]$ 为 $1-4x$ 的平方根且 $s(0)=1$(即 $s^2=1-4x$),$F(t)=t^4-5t^3+10t^2+14t-8$,$C_n=\\binom{2n}{n}$。设 $P=1-8x+13x^2+24x^3-48x^4$,$B=1-6x+x^2+34x^3-26x^4-4x^5$,$A$ 为满足 $2x^2(1-x)(1-4x)^2A=P-Bs$ 的级数,即 $A=\\frac{P-B\\sqrt{1-4x}}{2x^2(1-x)(1-4x)^2}$;记 $a_n=[x^n]A$。则这样的 $s,A$ 存在且 $A$ 唯一;对所有 $n\\ge0$,$a_n=\\frac{F(n)C_n}{2(n+1)(n+2)(2n-1)}-1$;并且对所有 $n\\ge4$:$0=-(n+2)(404489n-1866368)a_n+(3147815n^2-8680082n-14098754)a_{n-1}+2(-2336439n^2+652022n+14514849)a_{n-2}+8(-1044770n^2+10585023n-20370553)a_{n-3}+8(642982n-2004177)(2n-9)a_{n-4}$。",
+      "title": "A174193 的闭式与 Mathar 四阶递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-053743-61CB-ClosedFormAndMatharSOrderFourRecurrenceForA174193",
+  "review_scope": {
+    "boundary_cases": "Closed form includes $n=0,1$ (value 1). The recurrence starts at $n=4$, the first index where $a_{n-4}$ is defined; ℕ subtraction $n-k$ is only used with $n\\ge4\\ge k$.",
+    "correspondence": {
+      "conclusion": "Existence and uniqueness of $A$; $a_n=\\frac{F(n)C_n}{2(n+1)(n+2)(2n-1)}-1$ for all $n\\ge0$; and Mathar's recurrence $0=-(n+2)(404489n-1866368)a_n+(3147815n^2-8680082n-14098754)a_{n-1}+2(-2336439n^2+652022n+14514849)a_{n-2}+8(-1044770n^2+10585023n-20370553)a_{n-3}+8(642982n-2004177)(2n-9)a_{n-4}$ for all $n\\ge4$.",
+      "correspondence": "P, B, F and the closed form `matharF n * centralBinom n / (2(n+1)(n+2)(2n-1)) - 1` are transcribed exactly from eq:series and eq:closed. The square root is pinned by `coeff 0 s = 1 ∧ s^2 = 1 - 4X`, as in the source. The division is cleared as `2X^2(1-X)(1-4X)^2 A = P - B s`, which is equivalent in the integral domain ℚ[[x]]; the existence conjunct means the source's claim that division by x^2 is legitimate is also asserted. All five recurrence coefficients, their signs and the factors 2, 8 and (2n-9) match eq:recurrence. The ℕ subtractions n-1,…,n-4 occur only under `4 ≤ n`, and uniqueness is stated over all admissible pairs. I checked n=0 and n=1 of the closed form by hand: both give 1.",
+      "definitions": "$P(x)=1-8x+13x^2+24x^3-48x^4$, $B(x)=1-6x+x^2+34x^3-26x^4-4x^5$; $\\sqrt{1-4x}$ is the series $s\\in\\mathbb Q[[x]]$ with $s(0)=1$, $s^2=1-4x$ (\"the square root has constant term one\"). $A$ is the series with $A=(P-Bs)/(2x^2(1-x)(1-4x)^2)$, equivalently (since $\\mathbb Q[[x]]$ is an integral domain) $2x^2(1-x)(1-4x)^2A=P-Bs$. $F(t)=t^4-5t^3+10t^2+14t-8$, $C_n=\\binom{2n}{n}$, $a_n=[x^n]A$.",
+      "hypotheses": "$s(0)=1$, $s^2=1-4x$, and the cleared defining equation of $A$. No other hypotheses.",
+      "reviewer": "site-review-HQ87suquoa6Pm3tpaxhklGE7EqDyW1sEQ6lpP0fTys4",
+      "scope": "Original curated target direct-41f90c4b829e94e04c99c8c4 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $s\\in\\mathbb Q[[x]]$ be the square root of $1-4x$ with $s(0)=1$ (so $s^2=1-4x$), let $F(t)=t^4-5t^3+10t^2+14t-8$ and $C_n=\\binom{2n}{n}$. Let $P=1-8x+13x^2+24x^3-48x^4$ and $B=1-6x+x^2+34x^3-26x^4-4x^5$, and let $A$ be the series with $2x^2(1-x)(1-4x)^2A=P-Bs$, i.e. $A=\\frac{P-B\\sqrt{1-4x}}{2x^2(1-x)(1-4x)^2}$; write $a_n=[x^n]A$. Then such $s,A$ exist and $A$ is unique; for all $n\\ge0$, $a_n=\\frac{F(n)C_n}{2(n+1)(n+2)(2n-1)}-1$; and for all $n\\ge4$: $0=-(n+2)(404489n-1866368)a_n+(3147815n^2-8680082n-14098754)a_{n-1}+2(-2336439n^2+652022n+14514849)a_{n-2}+8(-1044770n^2+10585023n-20370553)a_{n-3}+8(642982n-2004177)(2n-9)a_{n-4}$."
+    },
+    "dependencies": "Formal binomial series $(1-4x)^{-3/2}$ with $[x^j]=(2j+1)C_j$; $C_{n+1}/C_n=2(2n+1)/(n+1)$; the Laurent decomposition of $A$; a polynomial identity of degree 8.",
+    "domains": "$s,A\\in\\mathbb Q[[x]]$; $n\\in\\mathbb N$; coefficients and the closed form are in $\\mathbb Q$ (division in $\\mathbb Q$, $2n-1\\ne0$ for integer $n$).",
+    "nonvacuity": "The proof shows $s$ exists by the formal binomial series and that $P-Bs$ has vanishing first two coefficients, so $A$ exists; the existence conjunct in the Lean statement forces this. Sanity: $a_3=6$, $a_4=23$.",
+    "preparer": "site-publication-a37afe0cd551d247ab61b26fd8d2c2f2eeea4962",
+    "reviewer": "site-review-HQ87suquoa6Pm3tpaxhklGE7EqDyW1sEQ6lpP0fTys4",
+    "source_sha256": "71d360ed2bae19786d341c5b78c77f073ad3847c61dda13d653cca4cf6448d51",
+    "target_digest": "0321de010ac479cccf25fb594e24cb8fcb10f8ca80fbb4675d8f94acd155a90a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 36–39, 57–68",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The recurrence was conjectured by R. J. Mathar (OEIS A174193, FORMULA, 14 June 2016); the series comes from Brignall, Ekhad, Smith and Vatter (2009).",
+    "revision": "a37afe0cd551d247ab61b26fd8d2c2f2eeea4962",
+    "sha256": "71d360ed2bae19786d341c5b78c77f073ad3847c61dda13d653cca4cf6448d51"
+  },
+  "source_digest": "71d360ed2bae19786d341c5b78c77f073ad3847c61dda13d653cca4cf6448d51",
+  "sources": {
+    "README.md": {
+      "sha256": "71d360ed2bae19786d341c5b78c77f073ad3847c61dda13d653cca4cf6448d51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n-- Source (note.tex, eq:series): P(x)=1-8x+13x^2+24x^3-48x^4\nnoncomputable def matharP : PowerSeries ℚ :=\n  1 - 8 * X + 13 * X ^ 2 + 24 * X ^ 3 - 48 * X ^ 4\n\n-- Source (note.tex, eq:series): B(x)=1-6x+x^2+34x^3-26x^4-4x^5\nnoncomputable def matharB : PowerSeries ℚ :=\n  1 - 6 * X + X ^ 2 + 34 * X ^ 3 - 26 * X ^ 4 - 4 * X ^ 5\n\n-- Source: the square root s satisfies s(0)=1, s^2=1-4x\ndef IsSqrtOneSubFourX (s : PowerSeries ℚ) : Prop :=\n  coeff 0 s = 1 ∧ s ^ 2 = 1 - 4 * X\n\n-- Source (eq:series), with the denominator 2x^2(1-x)(1-4x)^2 cleared\n-- (equivalent in the integral domain ℚ[[x]]).\ndef IsSeriesA (s A : PowerSeries ℚ) : Prop :=\n  2 * X ^ 2 * (1 - X) * (1 - 4 * X) ^ 2 * A = matharP - matharB * s\n\n-- Source: F(t)=t^4-5t^3+10t^2+14t-8\ndef matharF (t : ℚ) : ℚ := t ^ 4 - 5 * t ^ 3 + 10 * t ^ 2 + 14 * t - 8\n\n-- Source (eq:closed)\ndef aClosed (n : ℕ) : ℚ :=\n  matharF n * (Nat.centralBinom n : ℚ) / (2 * ((n : ℚ) + 1) * ((n : ℚ) + 2) * (2 * (n : ℚ) - 1)) - 1\n\ndef wishpool_target_prop : Prop :=\n  -- existence and uniqueness of the series A in ℚ[[x]]\n  (∃ s A : PowerSeries ℚ, IsSqrtOneSubFourX s ∧ IsSeriesA s A) ∧\n  (∀ s₁ A₁ s₂ A₂ : PowerSeries ℚ, IsSqrtOneSubFourX s₁ → IsSeriesA s₁ A₁ →\n      IsSqrtOneSubFourX s₂ → IsSeriesA s₂ A₂ → A₁ = A₂) ∧\n  ∀ s A : PowerSeries ℚ, IsSqrtOneSubFourX s → IsSeriesA s A →\n    (∀ n : ℕ, coeff n A = aClosed n) ∧\n    (∀ n : ℕ, 4 ≤ n →\n      let a : ℕ → ℚ := fun k => coeff k A\n      let m : ℚ := n\n      0 = -(m + 2) * (404489 * m - 1866368) * a n\n        + (3147815 * m ^ 2 - 8680082 * m - 14098754) * a (n - 1)\n        + 2 * (-2336439 * m ^ 2 + 652022 * m + 14514849) * a (n - 2)\n        + 8 * (-1044770 * m ^ 2 + 10585023 * m - 20370553) * a (n - 3)\n        + 8 * (642982 * m - 2004177) * (2 * m - 9) * a (n - 4))\n",
+    "state": "preparing",
+    "target_digest": "0321de010ac479cccf25fb594e24cb8fcb10f8ca80fbb4675d8f94acd155a90a"
+  },
+  "target_id": "proposition"
+}

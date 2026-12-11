@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-053743-61CB-ClosedFormAndMatharSOrderFourRecurrenceForA174193",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $s\\in\\mathbb Q[[x]]$ be the square root of $1-4x$ with $s(0)=1$ (so $s^2=1-4x$), let $F(t)=t^4-5t^3+10t^2+14t-8$ and $C_n=\\binom{2n}{n}$. Let $P=1-8x+13x^2+24x^3-48x^4$ and $B=1-6x+x^2+34x^3-26x^4-4x^5$, and let $A$ be the series with $2x^2(1-x)(1-4x)^2A=P-Bs$, i.e. $A=\\frac{P-B\\sqrt{1-4x}}{2x^2(1-x)(1-4x)^2}$; write $a_n=[x^n]A$. Then such $s,A$ exist and $A$ is unique; for all $n\\ge0$, $a_n=\\frac{F(n)C_n}{2(n+1)(n+2)(2n-1)}-1$; and for all $n\\ge4$: $0=-(n+2)(404489n-1866368)a_n+(3147815n^2-8680082n-14098754)a_{n-1}+2(-2336439n^2+652022n+14514849)a_{n-2}+8(-1044770n^2+10585023n-20370553)a_{n-3}+8(642982n-2004177)(2n-9)a_{n-4}$.",
+          "title": "Closed form and Mathar's order-four recurrence for A174193",
+          "value": "The quotient series defined in the statement, whose coefficients the statement evaluates in closed form, is the conjectured generating function for almost-321-avoiding permutations from Brignall–Ekhad–Smith–Vatter, and R. J. Mathar conjectured a holonomic recurrence for its coefficients in OEIS A174193. A closed form reduces that recurrence to a polynomial identity.\n\nThe proof expands the algebraic series using the formal binomial series of the minus three-halves power of one minus four times the variable, whose coefficient at each index is the central binomial coefficient at that index multiplied by one more than twice the index, to obtain the central-binomial closed form. Using that the ratio of the central binomial coefficient at the next index to the one at the current index is the fraction whose numerator is twice the quantity one more than twice the current index and whose denominator is one more than the current index, the recurrence then reduces to an explicit polynomial identity of degree 8."
+        },
+        "zh": {
+          "statement": "设 $s\\in\\mathbb Q[[x]]$ 为 $1-4x$ 的平方根且 $s(0)=1$(即 $s^2=1-4x$),$F(t)=t^4-5t^3+10t^2+14t-8$,$C_n=\\binom{2n}{n}$。设 $P=1-8x+13x^2+24x^3-48x^4$,$B=1-6x+x^2+34x^3-26x^4-4x^5$,$A$ 为满足 $2x^2(1-x)(1-4x)^2A=P-Bs$ 的级数,即 $A=\\frac{P-B\\sqrt{1-4x}}{2x^2(1-x)(1-4x)^2}$;记 $a_n=[x^n]A$。则这样的 $s,A$ 存在且 $A$ 唯一;对所有 $n\\ge0$,$a_n=\\frac{F(n)C_n}{2(n+1)(n+2)(2n-1)}-1$;并且对所有 $n\\ge4$:$0=-(n+2)(404489n-1866368)a_n+(3147815n^2-8680082n-14098754)a_{n-1}+2(-2336439n^2+652022n+14514849)a_{n-2}+8(-1044770n^2+10585023n-20370553)a_{n-3}+8(642982n-2004177)(2n-9)a_{n-4}$。",
+          "title": "A174193 的闭式与 Mathar 四阶递推",
+          "value": "命题中以商式定义、其系数被给出闭式的那个级数,是 Brignall–Ekhad–Smith–Vatter 中几乎避免 321 的排列的猜想母函数,R. J. Mathar 在 OEIS A174193 中猜想了其系数的整式(holonomic)递推。闭式把该递推化为一个多项式恒等式。\n\n证明利用一减去四倍变量之差的负二分之三次幂的形式二项级数(其在每个指标处的系数等于该指标处的中心二项式系数与“指标的两倍加一”之积)展开代数级数,得到中心二项式闭式。再利用后一个中心二项式系数与前一个之比(分子为前一个指标的两倍加一再乘以二,分母为前一个指标加一),把递推化为一个 8 次的显式多项式恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 36–39, 57–68",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The recurrence was conjectured by R. J. Mathar (OEIS A174193, FORMULA, 14 June 2016); the series comes from Brignall, Ekhad, Smith and Vatter (2009).",
+        "revision": "a37afe0cd551d247ab61b26fd8d2c2f2eeea4962",
+        "sha256": "71d360ed2bae19786d341c5b78c77f073ad3847c61dda13d653cca4cf6448d51"
+      },
+      "state": "preparing",
+      "target_digest": "0321de010ac479cccf25fb594e24cb8fcb10f8ca80fbb4675d8f94acd155a90a"
+    }
+  }
 }
